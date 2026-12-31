@@ -1,0 +1,54 @@
+name: Rebrand to World PlayStation
+on:
+  workflow_dispatch:
+
+jobs:
+  rebrand:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Text replacements
+        run: |
+          find . -type f \( -name "*.html" -o -name "*.css" -o -name "*.js" -o -name "*.json" -o -name "*.txt" -o -name "*.md" -o -name "*.svg" \) | while read f; do
+            sed -i 's/محل الهزاز/عالم البلايستيشن/g' "$f"
+            sed -i 's/HAZZAZ STORE/WORLD PLAYSTATION/g' "$f"
+            sed -i 's/Hazzaz Store/World PlayStation/g' "$f"
+            sed -i 's/HazzazStore/Worldps4/g' "$f"
+            sed -i 's/hazzazstore/worldps4/g' "$f"
+            sed -i 's/HazzazPS/Worldps4/g' "$f"
+            sed -i 's/Hazzaz Network/World PlayStation Network/g' "$f"
+            sed -i 's/Hazzaz Internal/World PlayStation Internal/g' "$f"
+            sed -i 's/Hazzaz Identity/World PlayStation Identity/g' "$f"
+            sed -i 's/Hazzaz/World PlayStation/g' "$f"
+            sed -i 's/HAZZAZ/WORLDPS/g' "$f"
+            sed -i 's/hazzaz/worldps4/g' "$f"
+            sed -i 's/0917777697/0927777127/g' "$f"
+            sed -i 's/hazzaz-store-banner\.jpg/worldps-store-banner.jpg/g' "$f"
+            sed -i 's/hazzaz-logo-red\.jpg/worldps-logo-red.jpg/g' "$f"
+          done
+
+      - name: Color replacements
+        run: |
+          find . -type f \( -name "*.html" -o -name "*.css" -o -name "*.js" -o -name "*.svg" \) | while read f; do
+            sed -i 's/#ef233c/#0070D1/gi' "$f"
+            sed -i 's/#ff6b7a/#4dabf7/gi' "$f"
+            sed -i 's/#ff8c99/#64b5f6/gi' "$f"
+            sed -i 's/#e66/#48f/g' "$f"
+            sed -i 's/#f99/#8cf/g' "$f"
+            sed -i 's/rgba(239,35,60/rgba(0,112,209/g' "$f"
+            sed -i 's/rgba(239, 35, 60/rgba(0, 112, 209/g' "$f"
+            sed -i 's/rgba(255,107,122/rgba(77,171,247/g' "$f"
+            sed -i 's/rgba(255, 107, 122/rgba(77, 171, 247/g' "$f"
+            sed -i 's/%23ef233c/%230070D1/gi' "$f"
+          done
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "Rebrand to World PlayStation" || echo "No changes"
+          git push
