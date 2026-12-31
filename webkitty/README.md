@@ -1,4 +1,4 @@
-# Hazzaz Store — automatic PS4 14.02 route
+# World PlayStation — automatic PS4 14.02 route
 
 This directory integrates the 14.02 SlopKit / Afterglow chain from
 [ArabPixel/WebKitty](https://github.com/ArabPixel/WebKitty) at commit
@@ -10,12 +10,12 @@ The six files under `src/slopkit-afterglow/`, the bundled GoldHEN
 The binary is the upstream raw payload; the composite GoldHEN loader and
 firmware patch blobs used by other payload forms are not selected here.
 
-The Hazzaz landing page waits for Application Cache to finish before navigating
+The World PlayStation landing page waits for Application Cache to finish before navigating
 to a separate execution document. It automatically selects the bundled GoldHEN
 binary. The adapter supplies the two host callbacks used by the original chain.
 The original same-folder landing-page referrer check remains in effect. A
 completed or restored attempt does not automatically run a second time; opening
-the main Hazzaz URL starts a new attempt.
+the main World PlayStation URL starts a new attempt.
 
 Only the 14.02 engine is included in this directory. Earlier firmware continues
 to use its existing engine and payload files. AGPL-3.0-or-later applies to the

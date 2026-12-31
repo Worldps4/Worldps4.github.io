@@ -1,6 +1,6 @@
-# Hazzaz Store — PS4 14.04
+# World PlayStation — PS4 14.04
 
-واجهة Hazzaz Store لمسار GamerReady الداعم لإصدار 14.04، مع اختيار GoldHEN أو HEN وحفظ الملفات دون اتصال.
+واجهة World PlayStation لمسار GamerReady الداعم لإصدار 14.04، مع اختيار GoldHEN أو HEN وحفظ الملفات دون اتصال.
 
 المصدر المنشور هو https://gamerready.github.io/op1/ وتم جلبه في 17 ديسمبر 2026. ملفات التشغيل والحمولات محفوظة دون تعديل، وبصماتها موثقة في UPSTREAM.json. التغييرات البصرية موجودة في index.html وload.html وصورة الهوية وملف cache.appcache.
 

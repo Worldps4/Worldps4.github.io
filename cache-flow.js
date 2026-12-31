@@ -4,7 +4,7 @@
   var msgs = document.getElementById("msgs"), bar = document.getElementById("bar");
   var percent = document.getElementById("percent"), retry = document.getElementById("go");
   retry.onclick = function () { location.reload(); };
-  HazzazCache.wait({
+  World PlayStationCache.wait({
     onProgress: function (event) {
       if (event.total) {
         var value = Math.round(event.loaded / event.total * 100);
@@ -13,11 +13,11 @@
       msgs.textContent = "جارٍ حفظ الملفات... سيبدأ GoldHEN تلقائيًا بعد الاكتمال.";
     },
     onReady: function (result) {
-      HazzazCache.remember(group, result.cached && !result.fallback);
+      World PlayStationCache.remember(group, result.cached && !result.fallback);
       bar.style.width = "100%"; percent.textContent = result.cached ? "100%" : "ONLINE";
       msgs.textContent = result.fallback ? "الملفات المحفوظة جاهزة — جارٍ بدء التشغيل تلقائيًا" : result.cached ? "اكتمل الحفظ — جارٍ بدء التشغيل تلقائيًا" : "جارٍ بدء التشغيل عبر الاتصال الحالي";
       msgs.className = "ok";
-      setTimeout(function () { location.replace("index.html" + HazzazCache.marker(group)); }, 500);
+      setTimeout(function () { location.replace("index.html" + World PlayStationCache.marker(group)); }, 500);
     },
     onError: function () {
       msgs.textContent = "تعذر حفظ الملفات. تحقق من اتصال الإنترنت ثم أعد المحاولة.";

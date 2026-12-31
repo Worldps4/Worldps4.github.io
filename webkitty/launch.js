@@ -2,7 +2,7 @@
   "use strict";
   var state = document.getElementById("count"), cache = document.getElementById("cache");
   var bar = document.getElementById("bar"), retry = document.getElementById("retry");
-  var started = false, key = "hazzaz-1402-run";
+  var started = false, key = "worldps4-1402-run";
   var match = navigator.userAgent.match(/PlayStation 4[ \/]([\d.]+)/i);
   retry.onclick = function () { location.replace("../index.html"); };
   if (!match || match[1] !== "14.02") {
@@ -15,7 +15,7 @@
       retry.hidden = false; return;
     }
   } catch (e) {}
-  HazzazCache.wait({
+  World PlayStationCache.wait({
     onProgress: function (event) {
       var value = event.total ? Math.round(event.loaded / event.total * 100) : 0;
       state.textContent = "جارٍ حفظ الملفات تلقائيًا...";

@@ -1,7 +1,7 @@
 /* Host adapter for the unchanged, pinned WebKitty modules. */
 (function () {
   "use strict";
-  var state = document.getElementById("state"), key = "hazzaz-1402-run";
+  var state = document.getElementById("state"), key = "worldps4-1402-run";
   var match = navigator.userAgent.match(/PlayStation 4[ \/]([\d.]+)/i);
   var payload = "./includes/payloads/HEN/goldhen_v2.4b18.14.bin";
   var armed = false;

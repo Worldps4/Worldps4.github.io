@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   var state = document.getElementById("count"), cache = document.getElementById("cache");
-  var retry = document.getElementById("retry"), started = false, key = "hazzaz-1400-run";
+  var retry = document.getElementById("retry"), started = false, key = "worldps4-1400-run";
   var match = navigator.userAgent.match(/PlayStation 4[ \/]([\d.]+)/i);
   retry.onclick = function () { location.replace("../index.html"); };
   if (!match || !/^(13\.52|14\.00)$/.test(match[1])) {
@@ -14,7 +14,7 @@
     }
   } catch (e) {}
   state.textContent = "جارٍ تجهيز GoldHEN تلقائيًا...";
-  HazzazCache.wait({
+  World PlayStationCache.wait({
     onProgress: function (event) {
       cache.textContent = "جارٍ حفظ ملفات إصدارك" + (event.total ? " — " + Math.round(event.loaded / event.total * 100) + "%" : "...");
     },

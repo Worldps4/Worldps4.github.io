@@ -9,12 +9,12 @@
   function ready(group) {
     var ac = appCache(), saved = false;
     if (!ac) return true;
-    try { saved = localStorage.getItem("hazzaz-cache-" + group) === revision; } catch (e) {}
+    try { saved = localStorage.getItem("worldps4-cache-" + group) === revision; } catch (e) {}
     return ac.status !== 0 && (saved || location.hash === marker(group));
   }
   function remember(group, cached) {
     if (!cached) return;
-    try { localStorage.setItem("hazzaz-cache-" + group, revision); } catch (e) {}
+    try { localStorage.setItem("worldps4-cache-" + group, revision); } catch (e) {}
   }
   function wait(options) {
     var ac = appCache(), settled = false, timer = null;
@@ -61,5 +61,5 @@
       }
     }, 700);
   }
-  global.HazzazCache = { appCache: appCache, ready: ready, remember: remember, marker: marker, wait: wait };
+  global.World PlayStationCache = { appCache: appCache, ready: ready, remember: remember, marker: marker, wait: wait };
 })(window);

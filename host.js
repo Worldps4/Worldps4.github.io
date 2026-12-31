@@ -11,10 +11,10 @@
   }
   retry.onclick = function () { location.reload(); };
   function routeFor(fw) {
-    if (fw === 14.05) return { page: "1405/index.html", session: "hazzaz-1405-run" };
-    if (fw === 14.04) return { page: "1404/index.html", session: "hazzaz-1404-run" };
-    if (fw === 14.02) return { page: "webkitty/index.html", session: "hazzaz-1402-run" };
-    if (fw === 14.00) return { page: "afterglow/index.html", session: "hazzaz-1400-run" };
+    if (fw === 14.05) return { page: "1405/index.html", session: "worldps4-1405-run" };
+    if (fw === 14.04) return { page: "1404/index.html", session: "worldps4-1404-run" };
+    if (fw === 14.02) return { page: "webkitty/index.html", session: "worldps4-1402-run" };
+    if (fw === 14.00) return { page: "afterglow/index.html", session: "worldps4-1400-run" };
     if (fw >= 7.00 && fw <= 8.52) return { group: "700", cache: "cache700.html", src: "700/alert.js", module: true };
     if (fw >= 9.00 && fw <= 9.60) return { group: "900", cache: "cache900.html", src: "900/alert.js", module: true };
     if (fw >= 10.00 && fw <= 11.02) return { group: "css", cache: "cachecss.html", src: "css/main.js", css: true };
@@ -31,7 +31,7 @@
   if (route.external) {
     message("تم اكتشاف الإصدار " + firmware + " — فتح مسار 14.05 الخارجي", "warn");
     label.textContent = "فتح Host 14.05";
-    cache.textContent = "سيُفتح X-F1REBALL مع GoldHEN v2.4b19.3. هذا مسار خارجي موثوق وليس محرك Hazzaz داخليًا.";
+    cache.textContent = "سيُفتح X-F1REBALL مع GoldHEN v2.4b19.3. هذا مسار خارجي موثوق وليس محرك World PlayStation داخليًا.";
     setTimeout(function () { location.replace(route.external); }, 800);
     return;
   }
@@ -43,8 +43,8 @@
       label.textContent = "اختيار الجهاز وتشغيل GoldHEN";
       cache.textContent = "ستفتح أداة 14.04 المحمية؛ اختر موديل جهازك ثم اضغط START LOADER وبعدها JB مرة واحدة.";
     } else if (firmware === "14.05") {
-      label.textContent = "تشغيل Hazzaz 14.05 الداخلي";
-      cache.textContent = "ستفتح صفحة Hazzaz 14.05 الداخلية؛ اضغط START مرة واحدة بعد اكتمال الكاش.";
+      label.textContent = "تشغيل World PlayStation 14.05 الداخلي";
+      cache.textContent = "ستفتح صفحة World PlayStation 14.05 الداخلية؛ اضغط START مرة واحدة بعد اكتمال الكاش.";
     } else {
       cache.textContent = "سيتم حفظ ملفات إصدارك ثم بدء التشغيل تلقائيًا.";
     }
@@ -55,22 +55,22 @@
     if (launched) return;
     launched = true;
     message("جارٍ تشغيل GoldHEN... أبقِ الصفحة مفتوحة", "warn");
-    cache.textContent = result && result.fallback ? "جارٍ التشغيل من الملفات المحفوظة؛ تعذّر فحص تحديثات الإنترنت فقط." : HazzazCache.appCache() ? "اكتمل حفظ ملفات إصدارك." : "التشغيل عبر الاتصال الحالي؛ التخزين دون اتصال غير متاح في هذا المتصفح.";
+    cache.textContent = result && result.fallback ? "جارٍ التشغيل من الملفات المحفوظة؛ تعذّر فحص تحديثات الإنترنت فقط." : World PlayStationCache.appCache() ? "اكتمل حفظ ملفات إصدارك." : "التشغيل عبر الاتصال الحالي؛ التخزين دون اتصال غير متاح في هذا المتصفح.";
     var script = document.createElement("script");
     if (route.module) script.type = "module";
     script.src = route.src; script.onerror = fail;
     if (route.css) script.onload = function () { setTimeout(function () { doJb(); }, 500); };
     document.head.appendChild(script);
   }
-  if (!HazzazCache.ready(route.group)) {
+  if (!World PlayStationCache.ready(route.group)) {
     cache.textContent = "جارٍ بدء حفظ الملفات تلقائيًا...";
     setTimeout(function () { location.replace(route.cache); }, 500);
     return;
   }
-  if (location.hash === HazzazCache.marker(route.group)) {
+  if (location.hash === World PlayStationCache.marker(route.group)) {
     try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
   }
-  HazzazCache.wait({
+  World PlayStationCache.wait({
     onReady: start,
     onError: fail,
     onProgress: function () { cache.textContent = "جارٍ تحديث الملفات... سيبدأ التشغيل عند الاكتمال."; }
