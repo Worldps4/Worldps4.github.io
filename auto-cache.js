@@ -61,5 +61,5 @@
       }
     }, 700);
   }
-  global.World PlayStationCache = { appCache: appCache, ready: ready, remember: remember, marker: marker, wait: wait };
+  global.WorldPlayStationCache = { appCache: appCache, ready: ready, remember: remember, marker: marker, wait: wait };
 })(window);
