@@ -55,22 +55,22 @@
     if (launched) return;
     launched = true;
     message("جارٍ تشغيل GoldHEN... أبقِ الصفحة مفتوحة", "warn");
-    cache.textContent = result && result.fallback ? "جارٍ التشغيل من الملفات المحفوظة؛ تعذّر فحص تحديثات الإنترنت فقط." : World PlayStationCache.appCache() ? "اكتمل حفظ ملفات إصدارك." : "التشغيل عبر الاتصال الحالي؛ التخزين دون اتصال غير متاح في هذا المتصفح.";
+    cache.textContent = result && result.fallback ? "جارٍ التشغيل من الملفات المحفوظة؛ تعذّر فحص تحديثات الإنترنت فقط." : WorldPlayStationCache.appCache() ? "اكتمل حفظ ملفات إصدارك." : "التشغيل عبر الاتصال الحالي؛ التخزين دون اتصال غير متاح في هذا المتصفح.";
     var script = document.createElement("script");
     if (route.module) script.type = "module";
     script.src = route.src; script.onerror = fail;
     if (route.css) script.onload = function () { setTimeout(function () { doJb(); }, 500); };
     document.head.appendChild(script);
   }
-  if (!World PlayStationCache.ready(route.group)) {
+  if (!WorldPlayStationCache.ready(route.group)) {
     cache.textContent = "جارٍ بدء حفظ الملفات تلقائيًا...";
     setTimeout(function () { location.replace(route.cache); }, 500);
     return;
   }
-  if (location.hash === World PlayStationCache.marker(route.group)) {
+  if (location.hash === WorldPlayStationCache.marker(route.group)) {
     try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
   }
-  World PlayStationCache.wait({
+  WorldPlayStationCache.wait({
     onReady: start,
     onError: fail,
     onProgress: function () { cache.textContent = "جارٍ تحديث الملفات... سيبدأ التشغيل عند الاكتمال."; }
